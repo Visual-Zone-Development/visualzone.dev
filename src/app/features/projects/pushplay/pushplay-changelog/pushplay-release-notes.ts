@@ -12,7 +12,7 @@ export const PUSHPLAY_RELEASE_NOTES: ReleaseNote[] = [
     changed: [
       'A simpler Home in the Library: the banner, Recent games, then your games, with collections as views instead of shelves of their own.',
       'Choosing a view or filter changes only the games, so the banner and Recent games stay put.',
-      'The banner opens on Game page, where a game is updated, with Play at the far end.',
+      'The banner\'s main button opens the game\'s page, where its updates are, with Play at the far end.',
       'Recent games lists only the games played on this device.',
       'A new highlight for the selected entry in the Library list.',
     ],

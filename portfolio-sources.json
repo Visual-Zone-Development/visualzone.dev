@@ -20,7 +20,7 @@
       "id": "promptmd",
       "notes": "src/app/features/projects/promptmd/promptmd-changelog/promptmd-release-notes.ts",
       "style": "version",
-      "sources": [{ "repo": "tmorren/PromptMD", "versionFrom": "manifest.json" }]
+      "sources": [{ "repo": "tmorren/PromptMD", "versionFrom": "package.json" }]
     },
     {
       "id": "pushplay",

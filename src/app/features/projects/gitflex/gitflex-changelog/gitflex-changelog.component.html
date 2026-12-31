@@ -14,13 +14,129 @@
 
     <div class="version-section version-section--latest">
       <div class="version-header">
-        <span class="version-number">v6.4.1</span>
-        <span class="version-date">February 23, 2026</span>
+        <span class="version-number">v6.7.0</span>
+        <span class="version-date">December 30, 2026</span>
         <span class="version-latest-badge">Latest</span>
       </div>
       <div class="category-block">
+        <div class="category-title added">Added</div>
+        <ul>
+          <li><strong>Comment and resolve:</strong> A second button in the reply box of a review thread posts your reply and resolves the conversation in one press, with Undo to reopen it. Switched off while you have a review pending.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="version-section">
+      <div class="version-header">
+        <span class="version-number">v6.6.0</span>
+        <span class="version-date">December 18, 2026</span>
+      </div>
+      <div class="category-block">
+        <div class="category-title added">Added</div>
+        <ul>
+          <li><strong>Your review:</strong> On a pull request, the top bar counts your pending review comments (which nobody else sees until you submit), links the count to Files changed to finish the review, steps through unresolved threads with ‹ and ›, and the browser asks before you close the tab with comments pending.</li>
+          <li><strong>Autolinks:</strong> Ticket codes such as PAY-482 become links in titles, lists and comments, from rules you write in the popup (prefix, address with &lt;num&gt;, and which repositories). Codes with no rule stay plain text.</li>
+          <li><strong>Absolute dates:</strong> Dates and times instead of "2 months ago", with the relative time on hover. Off until you turn it on.</li>
+          <li><strong>Default list order:</strong> A repository's Issues and Pull requests tabs open sorted by recently updated or most commented. Off until you turn it on.</li>
+          <li><strong>Notification states:</strong> Open, Draft, Merged and Closed badges in your inbox, an Open only filter, and one button to mark every closed and merged thread as done. Needs a token.</li>
+          <li><strong>Mute bots:</strong> Bot comments fold to one line with their first words; Show opens them.</li>
+          <li><strong>Hide push banners:</strong> "had recent pushes" banners for branches matching your patterns (dependabot/* and renovate/* to start) are hidden, with a line saying how many and Show.</li>
+        </ul>
+      </div>
+      <div class="category-block">
         <div class="category-title changed">Changed</div>
-        <ul><li>Extension renamed to "GitFlex - UX Enhancements for GitHub"</li></ul>
+        <ul>
+          <li><strong>Popup:</strong> A new "Around GitHub" card holds a switch for each new page feature, and the Top bar settings have a switch for Your review.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="version-section">
+      <div class="version-header">
+        <span class="version-number">v6.5.0</span>
+        <span class="version-date">December 17, 2026</span>
+      </div>
+      <div class="category-block">
+        <div class="category-title added">Added</div>
+        <ul>
+          <li><strong>Undo for labels:</strong> Removing a label shows “Removed “label”” with Undo for 8 seconds, which puts the label back.</li>
+          <li><strong>Shift+click ×:</strong> Removes that label from every selected row in an issue or pull request list or a project table, with one Undo for all of them.</li>
+          <li><strong>× on list rows:</strong> Labels in issue and pull request lists and in project tables get a × too, shown when you hover the row or tab to it.</li>
+          <li><strong>Edit labels on many items:</strong> Select rows in an issue or pull request list and open the GitFlex menu beside GitHub's toolbar. Set each label to Add, Remove or Keep, check the preview of which items gain or lose which labels, then apply; Undo reverses the whole batch. Also in the bulk menus on parent issues and project columns.</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li><strong>Extension name:</strong> Now "GitFlex - UX Enhancements for GitHub", with a shorter description, for clearer positioning in the Chrome Web Store.</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li><strong>Label remover:</strong> A label that was already removed (for example in another tab) no longer shows “couldn't be removed”: it counts as removed.</li>
+          <li><strong>Label remover:</strong> The label stays on screen, dimmed, until GitHub confirms, instead of vanishing and coming back when the request fails. A failure stays put and says why (such as “token lacks access to owner/repo”), with Retry.</li>
+          <li><strong>Label remover:</strong> The × only shows in repositories where you can change labels (triage access or more).</li>
+          <li><strong>Bulk actions:</strong> Work on pull requests as well as issues.</li>
+          <li><strong>Last activity:</strong> Issues and pull requests without comments show when they were opened and by whom, instead of loading forever.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="version-section">
+      <div class="version-header">
+        <span class="version-number">v6.4.2</span>
+        <span class="version-date">December 16, 2026</span>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li><strong>Settings:</strong> Turning off Parent Issue Breadcrumbs now sticks (the setting was saved under a misspelt name), and Tab to Indent is off until you turn it on, as the popup shows.</li>
+          <li><strong>Top bar:</strong> Turning it off now hides it in project item panes and the issues dashboard flyout too, and it stays hidden when you open another item.</li>
+          <li><strong>Bulk actions:</strong> Assign now adds people instead of replacing the existing assignees, and assign, label and close act on each issue in its own repository when a list mixes repositories.</li>
+          <li><strong>Comment toolbar:</strong> Buttons now write into the comment box they sit above (not the first box on the page), and GitHub sees the change, so the Comment button enables and the text isn't lost.</li>
+          <li><strong>Split preview:</strong> HTML typed into a comment shows as text in the preview instead of being run, and fenced code blocks render whole.</li>
+          <li><strong>Parent issues:</strong> Parents with more than 30 sub-issues show all of them; sub-issue counts come from GitHub's own summary; projects owned by a user (not an organization) load their fields.</li>
+          <li><strong>Last activity:</strong> Keeps updating after the setting is turned off and on again.</li>
+          <li><strong>Label remover:</strong> On project boards, removes the label from the issue open in the pane, not from the first issue on the board.</li>
+          <li><strong>Copy title as link:</strong> Titles with &lt; or &amp; copy correctly, and "Copied" only shows when the copy worked.</li>
+          <li><strong>GitHub requests:</strong> Answers that come back with some data and some errors are used instead of dropped. The background script only relays requests to api.github.com, and no longer injects a second copy of the issue creator on github.com.</li>
+          <li><strong>Escaping:</strong> User names and label names in the bulk assign and label lists show as text.</li>
+          <li><strong>PR list age labels:</strong> Only run on pull request lists, and show again on GitHub's new pull requests list.</li>
+          <li><strong>Issues dashboard:</strong> The top bar and Copy button show again in the side panel.</li>
+          <li><strong>Long issues:</strong> Last activity shows the newest comment even when its author isn't in GitHub's sidebar. The comment count is the full one with a token, and shows a "+" without one when GitHub hasn't loaded every comment.</li>
+          <li><strong>Top bar position:</strong> Back above the title on issue pages instead of below the description, and visible again in project item panes.</li>
+          <li><strong>Copy menu:</strong> Escape closes it.</li>
+          <li><strong>Pull request comment count:</strong> Matches the number on GitHub's Conversation tab.</li>
+          <li><strong>Mentions:</strong> Comments that mention you are counted again on issue pages.</li>
+          <li><strong>Comment links and Open All:</strong> The copy link button on each comment, and Open All on project groups, show again.</li>
+          <li><strong>Project boards:</strong> Each column has one button with the GitFlex logo beside GitHub's own, with a menu to open, assign, label or close everything in the column. It says how many items it covers, and empty columns don't show it. The button no longer goes missing on some page loads, or after you switch views.</li>
+          <li><strong>Bulk actions on projects:</strong> Act on the items a group or column has now, not the ones it had when the page loaded.</li>
+          <li><strong>Popup:</strong> The Create Issue button turns on as soon as you add a GitHub account, and off when you remove the last one, without reopening the popup.</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li><strong>Issue creator:</strong> Removed the Project picker. It only listed classic projects, which GitHub has retired, and the choice was never applied. Removed the disabled image upload and console log code.</li>
+          <li><strong>Code cleanup:</strong> Removed about 2,400 lines of unused code (unused modules, duplicate settings scripts and listeners).</li>
+          <li><strong>New look for the popup:</strong> A cleaner dark design with the Mona Sans typeface. Features are grouped into cards, each with a short description, so the "?" tooltips are gone. The tabs are now Features, Accounts and About; a footer shows which account's token is in use and the issue creator's shortcut; features that need a token say so.</li>
+          <li><strong>New look on GitHub:</strong> Top bar sections have small uppercase labels and dividers. The comment count has a comment icon, mentions of you are blue, participant avatars are larger, and Last activity shows a coloured dot with when and by whom. The Copy button matches GitHub's own buttons, with its options in a menu under a chevron. PR age tags are outlined with a clock icon. All of it follows GitHub's light and dark themes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="version-section">
+      <div class="version-header">
+        <span class="version-number">v6.4.1</span>
+        <span class="version-date">December 16, 2026</span>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li><strong>Copy Link button:</strong> Now shows wherever an issue is opened: from the repo issues list, from a sub-issue, in the issues dashboard flyout and in project item panes, including after switching, closing and reopening items.</li>
+          <li><strong>Copy Link button:</strong> Copies the issue's own link (github.com/owner/repo/issues/N) from the issues dashboard flyout, instead of the dashboard's URL, and always copies the issue currently on screen.</li>
+        </ul>
       </div>
     </div>
 
@@ -32,8 +148,14 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Recursive Field Sums on project boards using batched GraphQL queries</li>
-          <li>Loading indicator while field sums are being calculated</li>
+          <li><strong>Recursive Field Sums:</strong> Project board sections grouped by parent issue now display recursive sums for all numeric fields (estimates, story points, hours, etc.). The feature uses batched GraphQL queries to efficiently calculate totals across all nested sub-issues, replacing GitHub's native field pills with accurate recursive values.</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li><strong>Nested Progress Indicator:</strong> Added loading indicator (⏳) when calculating recursive progress to provide visual feedback during data fetching</li>
+          <li><strong>Performance Optimization:</strong> Improved field estimate calculations with batched GraphQL API calls, reducing individual requests from one-per-issue to one-per-10-issues</li>
         </ul>
       </div>
     </div>
@@ -46,31 +168,9 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>"Copy Title as Link" formatted for Microsoft Teams</li>
-          <li>Sub-issue PR Status colorization (requires PAT)</li>
+          <li><strong>Copy Title as Link:</strong> Added new option to the Copy Split Button that creates clickable HTML links when pasted into Microsoft Teams. The link shows the issue/PR title with number and is fully clickable in Teams chat.</li>
+          <li><strong>Sub-issue PR Status Colorization:</strong> Pull request icons in sub-issue lists are now automatically colorized based on their state - purple for merged, green for open, red for closed, and orange for mixed states. Supports nested sub-issues and fetches data efficiently via GraphQL API. Requires GitHub PAT.</li>
         </ul>
-      </div>
-    </div>
-
-    <div class="version-section">
-      <div class="version-header">
-        <span class="version-number">v6.2.4</span>
-        <span class="version-date">January 13, 2026</span>
-      </div>
-      <div class="category-block">
-        <div class="category-title fixed">Fixed</div>
-        <ul><li>Topbar display on PR conflicts page</li></ul>
-      </div>
-    </div>
-
-    <div class="version-section">
-      <div class="version-header">
-        <span class="version-number">v6.2.3</span>
-        <span class="version-date">January 8, 2026</span>
-      </div>
-      <div class="category-block">
-        <div class="category-title fixed">Fixed</div>
-        <ul><li>Topbar display on PR changes / review pages</li></ul>
       </div>
     </div>
 
@@ -81,11 +181,15 @@
       </div>
       <div class="category-block">
         <div class="category-title changed">Changed</div>
-        <ul><li>Extension renamed to "GitFlex for GitHub"</li></ul>
+        <ul>
+          <li><strong>Extension Name:</strong> Updated from "GitFlex" to "GitFlex for GitHub" for improved Chrome Web Store discoverability</li>
+        </ul>
       </div>
       <div class="category-block">
         <div class="category-title fixed">Fixed</div>
-        <ul><li>Topbar on files-changed pages</li></ul>
+        <ul>
+          <li><strong>Topbar:</strong> Fixed issue where the topbar would show on the files changed pages for PRs</li>
+        </ul>
       </div>
     </div>
 
@@ -95,10 +199,15 @@
         <span class="version-date">December 16, 2025</span>
       </div>
       <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li><strong>Copy Link with Title:</strong> Improved title formatting by removing GitHub's extra metadata (issue/PR numbers and repo info)</li>
+        </ul>
+      </div>
+      <div class="category-block">
         <div class="category-title fixed">Fixed</div>
         <ul>
-          <li>Copy Link title formatting</li>
-          <li>Global Issue Creator color contrast issue</li>
+          <li><strong>Global Issue Creator:</strong> Fixed assignee text appearing too dark in the modal by ensuring proper color contrast</li>
         </ul>
       </div>
     </div>
@@ -110,15 +219,40 @@
       </div>
       <div class="category-block">
         <div class="category-title added">Added</div>
-        <ul><li>Parent Issue Breadcrumbs on sub-issue pages</li></ul>
+        <ul>
+          <li><strong>Parent Issue Breadcrumbs:</strong> Visual breadcrumb navigation for parent issue hierarchies
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Shows full parent chain with clickable links</li>
+          <li>Displays truncated issue titles for better readability</li>
+          <li>Works in both regular issue pages and issue panes (modal view)</li>
+          <li>Automatically hides for single-level parent relationships</li>
+          <li>Positioned consistently with top bar for unified UI</li>
+          <li>Toggle on/off in Advanced Settings</li>
+          </ul>
+          </li>
+        </ul>
       </div>
       <div class="category-block">
         <div class="category-title fixed">Fixed</div>
         <ul>
-          <li>Modal z-index issues</li>
-          <li>Permission handling edge cases</li>
-          <li>CORS errors on some GitHub Enterprise instances</li>
-          <li>Top bar display in split-pane view</li>
+          <li><strong>Global Issue Creator:</strong> Resolved modal closing issues preventing user interaction</li>
+          <li><strong>Concurrent Modal Creation:</strong> Added protection against duplicate modal instances</li>
+          <li><strong>Domain Permissions:</strong> Fixed sync issues between extension storage and Chrome permissions
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Automatic cleanup of orphaned permissions on popup load</li>
+          <li>Proper permission revocation when domains are removed</li>
+          <li>Improved permission verification workflow</li>
+          </ul>
+          </li>
+          <li><strong>CORS Error Suppression:</strong> Silenced expected GitHub Projects API CORS errors to reduce console noise</li>
+          <li><strong>Top Bar in Panes:</strong> Fixed top bar not loading in issue panes on issue pages</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li><strong>Debug Logging:</strong> Removed verbose testing logs for cleaner production experience</li>
+          <li><strong>Domain Addition Flow:</strong> Improved UX by showing domain in list before permission dialog</li>
         </ul>
       </div>
     </div>
@@ -131,8 +265,32 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Cross-Domain Global Issue Creator supporting custom domains and localhost</li>
-          <li>Granular permission model for domain access</li>
+          <li><strong>Cross-Domain Global Issue Creator:</strong> Enable the Global Issue Creator on any website beyond GitHub
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Add custom domains through the Authentication tab</li>
+          <li>Works on localhost and local development servers (127.0.0.1)</li>
+          <li>Granular permission control - grant access per domain</li>
+          <li>Automatic content script injection on permitted domains</li>
+          <li>Visual domain management UI with easy removal</li>
+          <li>Secure permission model with explicit user consent</li>
+          <li>Keyboard shortcut (Ctrl+Shift+K) works on all permitted domains</li>
+          </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li><strong>Permissions Model:</strong> Added <code>scripting</code> permission for dynamic content script injection on user-approved domains</li>
+          <li><strong>Optional Permissions:</strong> Added optional host permissions for HTTPS/HTTP domains and localhost</li>
+          <li><strong>Security Improvements:</strong> Removed development console logs from background worker for cleaner production code</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li>Improved PAT security implementation with comprehensive audit</li>
+          <li>Enhanced error handling for permission grants and script injection</li>
         </ul>
       </div>
     </div>
@@ -145,8 +303,9 @@
       <div class="category-block">
         <div class="category-title changed">Changed</div>
         <ul>
-          <li>Extension icon reduced from 772 KB to 13 KB</li>
-          <li>Packaging script improvements</li>
+          <li><strong>Icon Optimization:</strong> Reduced extension icon file size by ~98% (from 772KB to 13KB) for faster loading</li>
+          <li><strong>Package Script:</strong> Enhanced packaging script with better validation and error handling</li>
+          <li><strong>Global Issue Creator:</strong> Temporarily disabled image upload functionality due to CORS limitations. Feature will be re-enabled in a future release with improved implementation</li>
         </ul>
       </div>
     </div>
@@ -159,8 +318,38 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Global Issue Creator (<code>Ctrl+Shift+K</code>) with full feature set</li>
-          <li>Multi-Account support for switching between GitHub accounts</li>
+          <li><strong>Global Issue Creator:</strong> Create GitHub issues from anywhere with keyboard shortcut (Ctrl+Shift+K / Cmd+Shift+K)
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Repository selector with search functionality</li>
+          <li>Issue template support with automatic loading</li>
+          <li>Label, assignee, milestone, and project selectors</li>
+          <li>Image upload with drag-and-drop support</li>
+          <li>Option to attach console logs and error messages</li>
+          <li>Option to append current URL to issue body</li>
+          <li>Remembers last used repository</li>
+          <li>Automatic XSS protection and input sanitization</li>
+          <li>Requires GitHub Personal Access Token (PAT)</li>
+          </ul>
+          </li>
+          <li><strong>Multiple GitHub Account Support:</strong> Add and switch between multiple GitHub accounts
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Account switcher UI in Authentication tab</li>
+          <li>Add multiple Personal Access Tokens</li>
+          <li>Switch between accounts with one click</li>
+          <li>Each account displays GitHub username after validation</li>
+          <li>Delete accounts individually</li>
+          <li>Active account highlighted in switcher</li>
+          </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li>Fixed color parsing bug in <code>getContrastColor</code> function</li>
+          <li>Fixed XSS vulnerabilities in issue creator input handling</li>
+          <li>Improved logging system with proper module prefixes</li>
+          <li>Fixed deprecated method usage in issue creator</li>
         </ul>
       </div>
     </div>
@@ -173,8 +362,24 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Recursive Sub-Issue Progress Indicator</li>
-          <li>Extension shortcut links in the popup</li>
+          <li><strong>Recursive Sub-Issue Progress Indicator:</strong> Track completion across all nested levels of sub-issues
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Displays below GitHub's native progress bar on parent issues</li>
+          <li>Includes sub-issues of sub-issues (nested tracking)</li>
+          <li>Shows comprehensive count: "X nested issues (Y completed)"</li>
+          <li>Expandable details showing direct vs. nested sub-issue breakdown</li>
+          <li>Works on both issue pages and project boards</li>
+          <li>Toggle in Parent Issue Settings to enable/disable</li>
+          <li>Requires GitHub Personal Access Token (PAT)</li>
+          </ul>
+          </li>
+          <li><strong>Extension Links:</strong> Added quick access links to GitFlex website and donation page in popup</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li>Optimized sub-issue data fetching for improved performance with recursive tracking</li>
         </ul>
       </div>
     </div>
@@ -187,8 +392,21 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Sub-Issue Labels Display</li>
-          <li>PAT gate for label remover feature</li>
+          <li><strong>Sub-Issue Labels Display:</strong> View labels on sub-issues within parent issue pages
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Single label: Displays the label with proper GitHub styling</li>
+          <li>Multiple labels: Shows a compact "X labels" pill with hover tooltip</li>
+          <li>Theme-aware styling: Automatically adapts to light and dark GitHub themes</li>
+          <li>Requires GitHub Personal Access Token (PAT)</li>
+          </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li>Label remover buttons now only appear when a PAT is configured</li>
+          <li>Improved last activity pills to use unified pill utility for consistent styling</li>
         </ul>
       </div>
     </div>
@@ -201,7 +419,23 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Parent Issue Enhancements: bulk actions, last activity pills, progress tracking</li>
+          <li><strong>Parent Issue Enhancements:</strong> Advanced management tools for issues with sub-issues
+          <ul style="margin-left: 20px; margin-top: 4px;">
+          <li>Bulk Actions Dropdown: Assign users, add labels, or close all sub-issues at once</li>
+          <li>Last Activity Pills: Color-coded indicators showing when each sub-issue was last updated</li>
+          <li>Progress Tracking: Real-time progress bars for long-running bulk operations</li>
+          <li>Rate Limiting Protection: Built-in delays to prevent GitHub API rate limiting</li>
+          </ul>
+          </li>
+          <li>New Parent Issue Settings page for granular feature control</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li>Fixed topbar loading issues on issue and PR pages</li>
+          <li>Fixed navigation to project pages from various contexts</li>
+          <li>Fixed topbar visibility and initialization timing</li>
         </ul>
       </div>
     </div>
@@ -214,8 +448,21 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Comment Actions Bar for quick comment interactions</li>
-          <li>Topbar section improvements</li>
+          <li>New Comment Actions Bar: Add additional formatting options and functionality to PR/issue comments</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li>Improved top bar section flashing on project pages</li>
+          <li>Improved participants section alignment and theme compatibility</li>
+          <li>Updated button styles and background color consistency</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li>Fixed participants section alignment issues</li>
         </ul>
       </div>
     </div>
@@ -228,9 +475,26 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Split view for Issues</li>
-          <li>Skeleton loading states</li>
-          <li>Topbar section ordering controls</li>
+          <li>Added split view support for GitHub Issues (create new, edit existing, and comment forms)</li>
+          <li>Added skeleton loading states for better perceived performance</li>
+          <li>Added reusable section utility for consistent topbar styling</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li>Improved topbar section ordering and consistency</li>
+          <li>Enhanced CSS organization with separate stylesheets for each component</li>
+          <li>Refactored section utilities for better code reuse</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li>Fixed last activity parsing to capture all timeline events correctly</li>
+          <li>Fixed topbar showing in dropdowns on project pages</li>
+          <li>Fixed related issues trying to load continuously</li>
+          <li>Fixed skeleton loading for disabled sections</li>
         </ul>
       </div>
     </div>
@@ -243,11 +507,25 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>One-click label removal</li>
-          <li>"Open All" button for issue/PR lists</li>
-          <li>Related Issues &amp; PRs panel</li>
-          <li>Tab-to-indent in comment editors</li>
-          <li>Personal Access Token settings tab</li>
+          <li>Added one-click label removal from PRs and Issues</li>
+          <li>Added an "Open All" button to sections in the project view</li>
+          <li>Added Related Issues/PRs to topbar</li>
+          <li>Added tab to indent option</li>
+          <li>Added new tab in the settings popup for setting a PAT</li>
+          <li>Added a new tab in the settings popup for viewing the features list and changelog</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li>Improved performance of top bar rendering</li>
+          <li>Added more settings options to choose which features you want to enable</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title fixed">Fixed</div>
+        <ul>
+          <li>Fix quick mention placement when using split view</li>
         </ul>
       </div>
     </div>
@@ -260,30 +538,45 @@
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>Settings toggles for topbar and PR-day indicators</li>
-          <li>Copy button on comments</li>
+          <li>Added settings for enabling/disabling the topbar to PR day indicators</li>
+          <li>Added a copy button in the header of comments for the link to the comment</li>
+        </ul>
+      </div>
+      <div class="category-block">
+        <div class="category-title changed">Changed</div>
+        <ul>
+          <li>Fix issue where using the back button could cause duplicate top bars</li>
+          <li>Moved split view button next to Write and Preview tabs</li>
+          <li>Added split view button to new PR page</li>
+          <li>Added split view button to comments on PR pages</li>
         </ul>
       </div>
       <div class="category-block">
         <div class="category-title fixed">Fixed</div>
-        <ul><li>Split view edge cases</li></ul>
+        <ul>
+          <li>Fix issue with top bar not respecting theme color</li>
+          <li>Fix issue with "Copy gh checkout" not working properly</li>
+          <li>Fix issue where using the back button could cause duplicate top bars</li>
+        </ul>
       </div>
     </div>
 
     <div class="version-section">
       <div class="version-header">
         <span class="version-number">v1.0.0</span>
-        <span class="version-date">October 25, 2025</span>
+        <span class="version-date">October 25, 2025 - Initial Release</span>
       </div>
       <div class="category-block">
         <div class="category-title added">Added</div>
         <ul>
-          <li>PR age warnings and configurable thresholds</li>
-          <li>Toast notifications</li>
-          <li>Topbar with quick navigation</li>
-          <li>Participant avatars on PRs</li>
-          <li>Split-preview panel</li>
-          <li>Quick-mention insertion</li>
+          <li>PR age warning tags for pull requests</li>
+          <li>Customizable age thresholds (orange and red warnings)</li>
+          <li>Toast notifications for user feedback</li>
+          <li>Settings popup for configuration</li>
+          <li>Top bar with activity indicators</li>
+          <li>Participant mentions and tracking</li>
+          <li>Split preview for comparing changes</li>
+          <li>Quick mention buttons</li>
         </ul>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { ReleaseNote } from '../../../../shared/models/release-note.model';
 export const LANDFALL_RELEASE_NOTES: ReleaseNote[] = [
   {
     version: 'December 2026',
-    date: '2026-12-09',
+    date: '2026-12-10',
     added: [
       'Landfall on Android TV and Google TV: play a whole game with the remote or a controller, trades and discards included.',
       'Send feedback from every platform, from the game and results pages.',
@@ -18,7 +18,10 @@ export const LANDFALL_RELEASE_NOTES: ReleaseNote[] = [
       'The screen stays on during a game or lobby, and catches up after your device sleeps.',
       'Reach a TV through the Android TV app or its browser instead of Google Cast.',
     ],
-    fixed: ['The iOS app opens on iOS 27.'],
+    fixed: [
+      'An abandoned game now says so on the game and lobby screens instead of leaving a frozen board.',
+      'The iOS app opens on iOS 27.',
+    ],
   },
   {
     version: 'November 2026',

@@ -7,11 +7,18 @@ import { ReleaseNote } from '../../../../shared/models/release-note.model';
  */
 export const PUSHPLAY_RELEASE_NOTES: ReleaseNote[] = [
   {
-    version: 'v0.4.70',
+    version: 'v0.4.70 – v0.4.72',
     date: '2026-12-31',
     changed: [
+      'A simpler Home in the Library: the banner, Recent games, then your games, with collections as views instead of shelves of their own.',
+      'Choosing a view or filter changes only the games, so the banner and Recent games stay put.',
+      'The banner opens on Game page, where a game is updated, with Play at the far end.',
       'Recent games lists only the games played on this device.',
       'A new highlight for the selected entry in the Library list.',
+    ],
+    fixed: [
+      'Quitting a game in Gaming Mode always lands back in PushPlay, not in Steam\'s library.',
+      'An update waiting for a restart is replaced when a newer one comes out, so you go straight to the latest.',
     ],
   },
   {

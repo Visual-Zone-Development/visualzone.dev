@@ -63,4 +63,10 @@ describe('LandfallComponent', () => {
       'Controllers',
     ]);
   });
+
+  it("links to Landfall's monthly updates from the hero", () => {
+    expect(el.querySelector('.hero-actions a[href="/projects/landfall/changelog"]')?.textContent?.trim()).toBe(
+      "What's New",
+    );
+  });
 });

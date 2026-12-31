@@ -14,9 +14,9 @@
       </h1>
       <p class="hero-description">
         Visual Zone Development is one small studio building developer tools and
-        game experiences — from browser extensions and VS Code add-ons to online
-        Catan and fantasy-sports storytelling. Every product starts with a problem
-        we had ourselves.
+        game experiences — from browser extensions and VS Code add-ons to a game
+        launcher for the Steam Deck, online Catan and fantasy-sports storytelling.
+        Every product starts with a problem we had ourselves.
       </p>
       <div class="hero-actions">
         <button class="btn-primary" (click)="scrollTo('projects')">
@@ -48,16 +48,13 @@
       <div class="orbit orbit--4">
         <img src="assets/images/gamepack/gamepack-initials-no-padding.png" alt="" />
       </div>
-      <div class="orbit orbit--7">
-        <img src="assets/images/ranked-one/ranked-one-icon.svg" alt="" />
-      </div>
       <div class="orbit orbit--5">
         <img src="assets/images/landfall-logo.png" alt="" />
       </div>
       <div class="orbit orbit--6">
         <img src="assets/images/fullpress-logo.png" alt="" />
       </div>
-      <div class="orbit orbit--8">
+      <div class="orbit orbit--8 orbit--featured">
         <img src="assets/images/pushplay/pushplay-icon.png" alt="" />
       </div>
     </div>
@@ -71,7 +68,7 @@
   <div class="section-inner">
     <p class="eyebrow eyebrow--gold">Our Projects</p>
     <h2 class="block-title">Tools and play, all in one zone</h2>
-    <p class="block-lead">Eight products and counting. Filter by what you're after.</p>
+    <p class="block-lead">{{ liveCountLabel }} and counting. Filter by what you're after.</p>
 
     <!-- Tag filter chips -->
     <div class="filter-chips">
@@ -169,15 +166,15 @@
 <section class="new-section" id="new">
   <div class="section-inner">
     <p class="eyebrow eyebrow--blue">New in the Zone</p>
-    <h2 class="block-title">Three new worlds, now live</h2>
+    <h2 class="block-title">Just shipped</h2>
     <p class="block-lead">
-      We're expanding beyond developer tools into games, sports storytelling, and the Steam Deck.
-      Here's what just launched.
+      The latest releases from across the studio, from the Steam Deck to your pull requests to the
+      Catan table.
     </p>
 
     <div class="spotlight-grid">
       @for (s of spotlights; track s.id) {
-        <a class="spotlight-card" [routerLink]="'/projects/' + s.id" appAnimateOnScroll>
+        <a class="spotlight-card" [routerLink]="s.link" appAnimateOnScroll>
           <div class="spotlight-blob" aria-hidden="true"></div>
           <div class="spotlight-body">
             <div class="spotlight-head">
@@ -193,7 +190,7 @@
                 <span class="spotlight-tag">{{ tag }}</span>
               }
             </div>
-            <div class="spotlight-cta">Learn more →</div>
+            <div class="spotlight-cta">See what's new →</div>
           </div>
         </a>
       }

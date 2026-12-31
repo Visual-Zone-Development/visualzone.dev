@@ -1,0 +1,61 @@
+{
+  "$comment": "Where the portfolio-sync skill reads each product's changes. One entry per project id in projects.service.ts. notes is the release-notes data file it adds to; null means the product has no changelog page, so the skill only mentions notable changes in the pull request description.",
+  "products": [
+    {
+      "id": "gitflex",
+      "notes": "src/app/features/projects/gitflex/gitflex-changelog/gitflex-release-notes.ts",
+      "style": "version",
+      "sources": [
+        { "repo": "tmorren/GitFlex", "changelog": "public/popup/pages/changelog.html", "useWording": "verbatim" }
+      ],
+      "featuresPage": "src/app/features/projects/gitflex/gitflex-features/gitflex-features.component.html"
+    },
+    {
+      "id": "context-recall",
+      "notes": "src/app/features/projects/context-recall/context-recall-changelog/context-recall-release-notes.ts",
+      "style": "version",
+      "sources": [{ "repo": "tmorren/context-recall", "changelog": "CHANGELOG.md", "useWording": "verbatim" }]
+    },
+    {
+      "id": "promptmd",
+      "notes": "src/app/features/projects/promptmd/promptmd-changelog/promptmd-release-notes.ts",
+      "style": "version",
+      "sources": [{ "repo": "tmorren/PromptMD", "versionFrom": "manifest.json" }]
+    },
+    {
+      "id": "pushplay",
+      "notes": "src/app/features/projects/pushplay/pushplay-changelog/pushplay-release-notes.ts",
+      "style": "version",
+      "sources": [
+        { "repo": "Visual-Zone-Development/pushplay-releases", "releases": true, "role": "version numbers and dates" },
+        { "repo": "Visual-Zone-Development/pushplay", "role": "what changed, from commits on main" }
+      ],
+      "exclude": "Changes only to the phone, tablet or TV apps while the site calls them coming soon (see the pushplay page's download cards).",
+      "gamesList": "src/app/features/projects/pushplay/pushplay.component.ts"
+    },
+    {
+      "id": "landfall",
+      "notes": "src/app/features/projects/landfall/landfall-changelog/landfall-release-notes.ts",
+      "style": "month",
+      "sources": [
+        { "repo": "Visual-Zone-Development/landfall-ui" },
+        { "repo": "Visual-Zone-Development/landfall-api" }
+      ],
+      "exclude": "Admin pages, reports, analytics, test and CI work."
+    },
+    {
+      "id": "fullpress",
+      "notes": null,
+      "sources": [{ "repo": "Visual-Zone-Development/fullpress" }]
+    },
+    {
+      "id": "gamepack",
+      "notes": null,
+      "sources": [{ "repo": "Visual-Zone-Development/gamepack" }]
+    }
+  ],
+  "pushplayGames": {
+    "$comment": "Public repos in this org with a pushplay.json are candidate games for the PushPlay page. The skill suggests new ones in the pull request description and never adds them itself.",
+    "org": "Visual-Zone-Development"
+  }
+}

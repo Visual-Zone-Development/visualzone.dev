@@ -1,0 +1,16 @@
+<section class="project-hero">
+  <div class="project-hero-inner">
+    <img src="assets/images/landfall-logo.png" alt="Landfall logo" class="project-icon" />
+    <h1 class="project-title">Landfall Changelog</h1>
+    <p class="project-tagline">What's new at the table, month by month</p>
+    <div class="hero-actions">
+      <a routerLink="/projects/landfall" class="btn-secondary">← Back to Landfall</a>
+    </div>
+  </div>
+</section>
+
+<section class="project-section">
+  <div class="section-inner">
+    <app-release-notes [notes]="notes" />
+  </div>
+</section>

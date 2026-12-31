@@ -70,3 +70,50 @@
 
   > :last-child { margin-top: 18%; }
 }
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(245, 181, 61, 0.45);
+  }
+
+  &__cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 720 / 500;
+    object-fit: cover;
+  }
+
+  &__body { padding: 14px 16px 18px; }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 6px;
+  }
+
+  &__blurb {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-light);
+    margin: 0;
+  }
+}

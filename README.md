@@ -1,84 +1,30 @@
-# VisualzoneNg
+# visualzone.dev
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+The portfolio site for Visual Zone Development: one page per product, plus changelogs and feature guides. Built with Angular and deployed on Railway.
 
-## Development server
-
-To start a local development server, run:
+## Run it
 
 ```bash
-ng serve
+npm install
+npm start          # http://localhost:4200
+npm test           # Vitest unit tests
+npm run build:prod # production build in dist/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Where things live
 
-## Code scaffolding
+| What | Where |
+|---|---|
+| The product list (order, status, card text, links) | `src/app/shared/services/projects.service.ts` |
+| The home page, including the hero and the "Just shipped" spotlights | `src/app/features/home/` |
+| Each product's page | `src/app/features/projects/<id>/` |
+| Shared parts (screenshot carousel, device frames, release notes) | `src/app/shared/components/` |
+| Images | `public/assets/images/` |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Keeping it current
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
-## Product screenshots
-
-Project pages show real screens from each product, copied into `public/assets/images/<project>/`.
-
-- **PushPlay**: the icon and screenshots come from the `pushplay.gg` repo
-  (`public/img/icon-256.png` and `public/img/shots/`). Copy the new files over when the site's
-  brand or screens change.
-- **Landfall**: the desktop screens (`board`, `team-lobby`, `league-standings`,
-  `tournament-bracket`) are the dark-theme files from `landfall-ui/public/screenshots/`. The
-  platform screens (Steam Deck, shared screen on a TV, phone hand view, phone and tablet board)
-  are captured from `landfall-ui` with `scripts/capture/landfall-platforms.spec.ts`, which uses
-  landfall-ui's own mocked game, so no API or login is needed:
-
-  ```bash
-  cp scripts/capture/landfall-platforms.spec.ts ../landfall-ui/tests/e2e/capture.spec.ts
-  cd ../landfall-ui && CAP_OUT=/tmp/landfall-shots npx playwright test tests/e2e/capture.spec.ts --trace off
-  rm tests/e2e/capture.spec.ts
-  ```
-
-  Then convert each PNG to WebP (1600px wide for the 16:10 shots, 780px for the phone shots)
-  and replace the files in `public/assets/images/landfall/`.
-
-Retired products (`status: 'retired'` in `ProjectsService`) keep their card on the home page as
-past work, but render without a link: use this when a product's site goes offline.
+- **Project order:** the home grid shows products in the order of the list in `projects.service.ts`. Put the ones to promote first, and retired work last.
+- **Status:** `live`, `soon` or `retired`. A retired project still shows as past work but never links anywhere.
+- **Changelogs:** every product's release notes are data in `src/app/features/projects/<id>/<id>-changelog/<id>-release-notes.ts`, newest first, rendered by the shared `app-release-notes` component. A line can use `**Label:**` and backticks for code, and an entry can have `details` sub-points. GitFlex's card version and every "Just shipped" date come from the newest entry, so adding a release updates them. `release-notes-data.spec.ts` checks every file's dates and order.
+- **Automatic updates:** the `portfolio-sync` skill in the toolkit plugin reads each product's repo, adds new entries here and opens a pull request for review. A weekly scheduled task runs it.
+- **Games for PushPlay:** the `games` list in `pushplay.component.ts`. Covers are the game's 720×500 library art, saved as WebP in `public/assets/images/pushplay/games/`.

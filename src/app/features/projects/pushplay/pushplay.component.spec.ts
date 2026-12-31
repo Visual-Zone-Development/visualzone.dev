@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { PushplayComponent } from './pushplay.component';
 
 class NoopIntersectionObserver {
@@ -15,7 +16,10 @@ describe('PushplayComponent', () => {
     // jsdom has no matchMedia; the ship demo asks for prefers-reduced-motion.
     window.matchMedia ??= ((query: string) =>
       ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList);
-    await TestBed.configureTestingModule({ imports: [PushplayComponent] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [PushplayComponent],
+      providers: [provideRouter([])],
+    }).compileComponents();
     const fixture = TestBed.createComponent(PushplayComponent);
     await fixture.whenStable();
     el = fixture.nativeElement;
@@ -56,5 +60,26 @@ describe('PushplayComponent', () => {
     ]);
     expect(phone?.querySelector('a')).toBeNull();
     expect(phone?.textContent).toContain('coming soon');
+  });
+
+  it('shows our own PushPlay games with their covers, each linking to its public repo', () => {
+    const cards = Array.from(el.querySelectorAll<HTMLAnchorElement>('#games .game-card'));
+
+    expect(cards.map(c => c.querySelector('.game-card__name')?.textContent?.trim())).toEqual([
+      'Neon Swarm',
+      'Livefire',
+      'Singularity',
+      'Arcade Sampler',
+      'Motion Lab',
+    ]);
+    for (const card of cards) {
+      expect(card.href).toMatch(/^https:\/\/github\.com\/Visual-Zone-Development\//);
+      expect(card.target).toBe('_blank');
+      expect(card.querySelector('img')?.getAttribute('src')).toMatch(/^assets\/images\/pushplay\/games\/.+\.webp$/);
+    }
+  });
+
+  it('links to the PushPlay changelog from the hero', () => {
+    expect(el.querySelector('.hero-actions a[href="/projects/pushplay/changelog"]')).toBeTruthy();
   });
 });

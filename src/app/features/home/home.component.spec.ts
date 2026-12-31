@@ -60,9 +60,9 @@ describe('HomeComponent', () => {
       'PushPlay',
       'Landfall',
       'FullPress',
+      'GamePack',
       'PromptMD',
       'Context Recall',
-      'GamePack',
       'Ranked One',
     ]);
   });

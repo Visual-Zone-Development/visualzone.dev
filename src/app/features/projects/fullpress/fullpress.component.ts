@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AnimateOnScrollDirective } from '../../../shared/directives/animate-on-scroll.directive';
 import {
   CarouselSlide,
@@ -9,7 +10,7 @@ import {
 @Component({
   selector: 'app-fullpress',
   standalone: true,
-  imports: [CommonModule, AnimateOnScrollDirective, ScreenshotCarouselComponent],
+  imports: [CommonModule, RouterLink, AnimateOnScrollDirective, ScreenshotCarouselComponent],
   templateUrl: './fullpress.component.html',
   styleUrl: './fullpress.component.scss',
 })

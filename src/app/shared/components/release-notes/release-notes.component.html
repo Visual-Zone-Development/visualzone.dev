@@ -1,0 +1,42 @@
+<ng-template #inline let-line>
+  @for (seg of parse(line); track $index) {
+    @switch (seg.kind) {
+      @case ('bold') { <strong>{{ seg.text }}</strong> }
+      @case ('code') { <code>{{ seg.text }}</code> }
+      @default { {{ seg.text }} }
+    }
+  }
+</ng-template>
+
+@for (note of notes(); track note.version; let first = $first) {
+  <div class="version-section" [class.version-section--latest]="first">
+    <div class="version-header">
+      <span class="version-number">{{ note.version }}</span>
+      <span class="version-date">{{ note.date | date: 'MMMM d, y' : 'UTC' }}</span>
+      @if (first) {
+        <span class="version-latest-badge">Latest</span>
+      }
+    </div>
+    @for (group of groups; track group.key) {
+      @if (note[group.key]?.length) {
+        <div class="category-block">
+          <div [class]="'category-title ' + group.key">{{ group.label }}</div>
+          <ul>
+            @for (item of note[group.key]; track $index) {
+              <li>
+                <ng-container *ngTemplateOutlet="inline; context: { $implicit: textOf(item) }" />
+                @if (detailsOf(item).length) {
+                  <ul class="details">
+                    @for (detail of detailsOf(item); track $index) {
+                      <li><ng-container *ngTemplateOutlet="inline; context: { $implicit: detail }" /></li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  </div>
+}

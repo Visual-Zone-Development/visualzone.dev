@@ -62,6 +62,13 @@ export const routes: Routes = [
       import('./features/projects/landfall/landfall.component').then(m => m.LandfallComponent),
   },
   {
+    path: 'projects/landfall/changelog',
+    loadComponent: () =>
+      import('./features/projects/landfall/landfall-changelog/landfall-changelog.component').then(
+        m => m.LandfallChangelogComponent
+      ),
+  },
+  {
     path: 'projects/fullpress',
     loadComponent: () =>
       import('./features/projects/fullpress/fullpress.component').then(m => m.FullpressComponent),
@@ -70,6 +77,13 @@ export const routes: Routes = [
     path: 'projects/pushplay',
     loadComponent: () =>
       import('./features/projects/pushplay/pushplay.component').then(m => m.PushplayComponent),
+  },
+  {
+    path: 'projects/pushplay/changelog',
+    loadComponent: () =>
+      import('./features/projects/pushplay/pushplay-changelog/pushplay-changelog.component').then(
+        m => m.PushplayChangelogComponent
+      ),
   },
   {
     path: '**',

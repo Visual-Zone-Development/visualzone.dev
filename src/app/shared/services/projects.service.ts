@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Project } from '../models/project.model';
+import { GITFLEX_RELEASE_NOTES } from '../../features/projects/gitflex/gitflex-changelog/gitflex-release-notes';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
+  /** In the order the home page shows them: what we most want people to see first, retired work last. */
   readonly projects: Project[] = [
     {
       id: 'gitflex',
@@ -28,32 +30,68 @@ export class ProjectsService {
       hasFeatures: true,
       route: '/projects/gitflex',
       status: 'live',
-      statusLabel: 'v6.4.1 · LIVE',
+      statusLabel: `${GITFLEX_RELEASE_NOTES[0].version} · LIVE`,
       cardCta: 'Download extension →',
     },
     {
-      id: 'context-recall',
-      title: 'Context Recall',
-      tagline: 'Never lose your place again',
+      id: 'pushplay',
+      title: 'PushPlay',
+      tagline: 'Push code. Press play.',
       description:
-        'A VS Code extension that saves workspace snapshots — open files, cursor positions, and Git branches — so you can switch tasks in seconds.',
-      icon: 'assets/images/context-recall/context-recall-logo.png',
-      tags: ['VS Code', 'Free', 'Git'],
-      categories: ['Developer Tools', 'Productivity'],
+        'Your games on every screen: Steam Deck, Windows, Mac and Linux, with a phone and tablet app on the way. Add games from GitHub, a folder or a website, and they update on their own when you push.',
+      icon: 'assets/images/pushplay/pushplay-icon.png',
+      tags: ['Steam Deck', 'Desktop', 'Mobile'],
+      categories: ['Developer Tools', 'Games & Play'],
       badges: [],
       links: [
-        {
-          label: 'Download Extension',
-          url: 'https://marketplace.visualstudio.com/items?itemName=VisualZoneDevelopment.context-recall',
-          primary: true,
-        },
+        { label: 'Visit PushPlay', url: 'https://pushplay.gg', primary: true },
       ],
-      hasChangelog: true,
+      hasChangelog: false,
       hasFeatures: false,
-      route: '/projects/context-recall',
+      route: '/projects/pushplay',
       status: 'live',
       statusLabel: 'LIVE',
-      cardCta: 'Install for VS Code →',
+      cardCta: 'Learn more →',
+    },
+    {
+      id: 'landfall',
+      title: 'Landfall',
+      tagline: 'Online Catan, taken seriously',
+      description:
+        'Leagues, tournaments, team play and stats for competitive Catan. Play in the browser, on the iOS and Android apps, on a Steam Deck, or with the board on the TV and your hand on your phone.',
+      icon: 'assets/images/landfall-logo.png',
+      tags: ['Catan', 'Mobile Apps', 'TV & Steam Deck'],
+      categories: ['Games & Play'],
+      badges: [],
+      links: [
+        { label: 'Visit Landfall', url: 'https://landfall.gg', primary: true },
+      ],
+      hasChangelog: false,
+      hasFeatures: false,
+      route: '/projects/landfall',
+      status: 'live',
+      statusLabel: 'LIVE',
+      cardCta: 'Learn more →',
+    },
+    {
+      id: 'fullpress',
+      title: 'FullPress',
+      tagline: 'Your fantasy league, with a newsroom',
+      description:
+        'A living history of every fantasy season plus AI-written articles about your matchups and rivalries — making the league feel real.',
+      icon: 'assets/images/fullpress-logo.png',
+      tags: ['Fantasy', 'AI Articles', 'History'],
+      categories: ['Games & Play'],
+      badges: [],
+      links: [
+        { label: 'Visit FullPress', url: 'https://fullpress.app', primary: true },
+      ],
+      hasChangelog: false,
+      hasFeatures: false,
+      route: '/projects/fullpress',
+      status: 'live',
+      statusLabel: 'LIVE',
+      cardCta: 'Learn more →',
     },
     {
       id: 'promptmd',
@@ -80,6 +118,30 @@ export class ProjectsService {
       status: 'live',
       statusLabel: 'LIVE',
       cardCta: 'Install on Chrome →',
+    },
+    {
+      id: 'context-recall',
+      title: 'Context Recall',
+      tagline: 'Never lose your place again',
+      description:
+        'A VS Code extension that saves workspace snapshots — open files, cursor positions, and Git branches — so you can switch tasks in seconds.',
+      icon: 'assets/images/context-recall/context-recall-logo.png',
+      tags: ['VS Code', 'Free', 'Git'],
+      categories: ['Developer Tools', 'Productivity'],
+      badges: [],
+      links: [
+        {
+          label: 'Download Extension',
+          url: 'https://marketplace.visualstudio.com/items?itemName=VisualZoneDevelopment.context-recall',
+          primary: true,
+        },
+      ],
+      hasChangelog: true,
+      hasFeatures: false,
+      route: '/projects/context-recall',
+      status: 'live',
+      statusLabel: 'LIVE',
+      cardCta: 'Install for VS Code →',
     },
     {
       id: 'gamepack',
@@ -123,66 +185,6 @@ export class ProjectsService {
       hasFeatures: false,
       status: 'retired',
       statusLabel: 'RETIRED',
-    },
-    {
-      id: 'landfall',
-      title: 'Landfall',
-      tagline: 'Online Catan, taken seriously',
-      description:
-        'Leagues, tournaments, team play and stats for competitive Catan. Play in the browser, on the iOS and Android apps, on a Steam Deck, or with the board on the TV and your hand on your phone.',
-      icon: 'assets/images/landfall-logo.png',
-      tags: ['Catan', 'Mobile Apps', 'TV & Steam Deck'],
-      categories: ['Games & Play'],
-      badges: [],
-      links: [
-        { label: 'Visit Landfall', url: 'https://landfall.gg', primary: true },
-      ],
-      hasChangelog: false,
-      hasFeatures: false,
-      route: '/projects/landfall',
-      status: 'live',
-      statusLabel: 'LIVE',
-      cardCta: 'Learn more →',
-    },
-    {
-      id: 'fullpress',
-      title: 'FullPress',
-      tagline: 'Your fantasy league, with a newsroom',
-      description:
-        'A living history of every fantasy season plus AI-written articles about your matchups and rivalries — making the league feel real.',
-      icon: 'assets/images/fullpress-logo.png',
-      tags: ['Fantasy', 'AI Articles', 'History'],
-      categories: ['Games & Play'],
-      badges: [],
-      links: [
-        { label: 'Visit FullPress', url: 'https://fullpress.app', primary: true },
-      ],
-      hasChangelog: false,
-      hasFeatures: false,
-      route: '/projects/fullpress',
-      status: 'live',
-      statusLabel: 'LIVE',
-      cardCta: 'Learn more →',
-    },
-    {
-      id: 'pushplay',
-      title: 'PushPlay',
-      tagline: 'Push code. Press play.',
-      description:
-        'Your games on every screen: Steam Deck, Windows, Mac and Linux, with a phone and tablet app on the way. Add games from GitHub, a folder or a website, and they update on their own when you push.',
-      icon: 'assets/images/pushplay/pushplay-icon.png',
-      tags: ['Steam Deck', 'Desktop', 'Mobile'],
-      categories: ['Developer Tools', 'Games & Play'],
-      badges: [],
-      links: [
-        { label: 'Visit PushPlay', url: 'https://pushplay.gg', primary: true },
-      ],
-      hasChangelog: false,
-      hasFeatures: false,
-      route: '/projects/pushplay',
-      status: 'live',
-      statusLabel: 'LIVE',
-      cardCta: 'Learn more →',
     },
   ];
 

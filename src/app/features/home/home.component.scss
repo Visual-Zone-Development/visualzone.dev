@@ -213,7 +213,17 @@
   &--5 { top: 46%; right: 2%;  animation: vzFloat 4.2s ease-in-out 1.2s infinite alternate; }
   &--6 { top: 42%; left: 0%;   animation: vzFloat 5s   ease-in-out 0.5s infinite alternate; }
   &--7 { bottom: 1%; left: 42%; animation: vzFloat 4.8s ease-in-out 0.8s infinite alternate; }
-  &--8 { top: -2%; left: 44%;  animation: vzFloat 5.2s ease-in-out 1.5s infinite alternate; }
+  &--8 { top: -4%; left: 42%;  animation: vzFloat 5.2s ease-in-out 1.5s infinite alternate; }
+
+  // The product we most want noticed sits a size up from the rest.
+  &--featured {
+    width: 92px;
+    height: 92px;
+    border-radius: 24px;
+    border-color: rgba(245, 181, 61, 0.45);
+
+    img { width: 64px; height: 64px; border-radius: 14px; }
+  }
 }
 
 // ============================================================

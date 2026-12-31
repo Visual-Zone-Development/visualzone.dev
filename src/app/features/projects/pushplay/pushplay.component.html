@@ -18,6 +18,7 @@
       <a href="https://pushplay.gg" target="_blank" rel="noopener" class="btn-secondary">
         Visit pushplay.gg
       </a>
+      <a routerLink="/projects/pushplay/changelog" class="btn-secondary">Changelog</a>
     </div>
   </div>
 </section>
@@ -155,8 +156,30 @@
   </div>
 </section>
 
+<!-- GAMES -->
+<section class="project-section project-section--alt" id="games">
+  <div class="section-inner">
+    <h2 class="section-title">Games Made for PushPlay</h2>
+    <p class="section-subtitle">
+      A few of our own, every one built and shipped through PushPlay. Add a repo to your library
+      and it updates whenever we push.
+    </p>
+    <div class="games-grid">
+      @for (game of games; track game.name) {
+        <a class="game-card" [href]="game.repo" target="_blank" rel="noopener" appAnimateOnScroll>
+          <img class="game-card__cover" [src]="game.cover" [alt]="game.name + ' cover art'" width="720" height="500" loading="lazy" />
+          <div class="game-card__body">
+            <h3 class="game-card__name">{{ game.name }}</h3>
+            <p class="game-card__blurb">{{ game.blurb }}</p>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
 <!-- SCREENSHOTS -->
-<section class="project-section project-section--alt">
+<section class="project-section">
   <div class="section-inner">
     <h2 class="section-title">A Look Inside</h2>
     <p class="section-subtitle">
@@ -169,7 +192,7 @@
 </section>
 
 <!-- FEATURES -->
-<section class="project-section">
+<section class="project-section project-section--alt">
   <div class="section-inner">
     <h2 class="section-title">Features</h2>
     <div class="features-grid">
@@ -218,7 +241,7 @@
 </section>
 
 <!-- DOWNLOAD -->
-<section class="project-section project-section--alt">
+<section class="project-section">
   <div class="section-inner">
     <h2 class="section-title">Get PushPlay</h2>
     <div class="download-grid">
@@ -253,7 +276,7 @@
 </section>
 
 <!-- TECHNICAL -->
-<section class="project-section">
+<section class="project-section project-section--alt">
   <div class="section-inner">
     <h2 class="section-title">Technical Implementation</h2>
     <div class="tech-grid">

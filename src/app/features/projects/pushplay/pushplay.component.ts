@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AnimateOnScrollDirective } from '../../../shared/directives/animate-on-scroll.directive';
 import { DeckFrameComponent } from '../../../shared/components/deck-frame/deck-frame.component';
 import { DeviceFrameComponent } from '../../../shared/components/device-frame/device-frame.component';
@@ -9,11 +10,20 @@ import {
   ScreenshotCarouselComponent,
 } from '../../../shared/components/screenshot-carousel/screenshot-carousel.component';
 
+/** A game made for PushPlay, shown with its library cover and linked to its public repo. */
+export interface PushplayGame {
+  name: string;
+  cover: string;
+  blurb: string;
+  repo: string;
+}
+
 @Component({
   selector: 'app-pushplay',
   standalone: true,
   imports: [
     CommonModule,
+    RouterLink,
     AnimateOnScrollDirective,
     ScreenshotCarouselComponent,
     DeckFrameComponent,
@@ -24,6 +34,40 @@ import {
   styleUrl: './pushplay.component.scss',
 })
 export class PushplayComponent {
+  /** Our own public games for PushPlay. Covers are the 720×500 library art each game builds. */
+  readonly games: PushplayGame[] = [
+    {
+      name: 'Neon Swarm',
+      cover: 'assets/images/pushplay/games/neon-swarm.webp',
+      blurb: 'A twin-stick neon roguelite: pick a ship, draft upgrades that stack, and clear three sectors and their bosses.',
+      repo: 'https://github.com/Visual-Zone-Development/neon-swarm',
+    },
+    {
+      name: 'Livefire',
+      cover: 'assets/images/pushplay/games/livefire.webp',
+      blurb: 'A four-against-four arena shooter inside a training simulation, everyone starting equal.',
+      repo: 'https://github.com/Visual-Zone-Development/livefire-game',
+    },
+    {
+      name: 'Singularity',
+      cover: 'assets/images/pushplay/games/singularity.webp',
+      blurb: 'Merge matching space objects, from stardust to moons, planets, stars and finally a black hole.',
+      repo: 'https://github.com/Visual-Zone-Development/singularity',
+    },
+    {
+      name: 'Arcade Sampler',
+      cover: 'assets/images/pushplay/games/arcade-sampler.webp',
+      blurb: 'Twelve tiny, complete games in one cabinet, each a different genre in its own art style.',
+      repo: 'https://github.com/Visual-Zone-Development/arcade-sampler',
+    },
+    {
+      name: 'Motion Lab',
+      cover: 'assets/images/pushplay/games/motion-lab.webp',
+      blurb: 'Your phone as a motion controller: tilt mazes, swing for home runs, slash fruit and steer a kart.',
+      repo: 'https://github.com/Visual-Zone-Development/motion-lab',
+    },
+  ];
+
   readonly screenshots: CarouselSlide[] = [
     {
       src: 'assets/images/pushplay/library.webp',

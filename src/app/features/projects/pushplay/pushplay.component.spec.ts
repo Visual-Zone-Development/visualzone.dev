@@ -71,6 +71,9 @@ describe('PushplayComponent', () => {
       'Singularity',
       'Arcade Sampler',
       'Motion Lab',
+      'Big Swing Golf',
+      'Word Rally',
+      'Flipwing',
     ]);
     for (const card of cards) {
       expect(card.href).toMatch(/^https:\/\/github\.com\/Visual-Zone-Development\//);

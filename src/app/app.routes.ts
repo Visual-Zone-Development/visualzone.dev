@@ -74,6 +74,13 @@ export const routes: Routes = [
       import('./features/projects/fullpress/fullpress.component').then(m => m.FullpressComponent),
   },
   {
+    path: 'projects/fullpress/changelog',
+    loadComponent: () =>
+      import('./features/projects/fullpress/fullpress-changelog/fullpress-changelog.component').then(
+        m => m.FullpressChangelogComponent
+      ),
+  },
+  {
     path: 'projects/pushplay',
     loadComponent: () =>
       import('./features/projects/pushplay/pushplay.component').then(m => m.PushplayComponent),

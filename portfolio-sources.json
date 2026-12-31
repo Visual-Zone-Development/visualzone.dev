@@ -45,8 +45,10 @@
     },
     {
       "id": "fullpress",
-      "notes": null,
-      "sources": [{ "repo": "Visual-Zone-Development/fullpress" }]
+      "notes": "src/app/features/projects/fullpress/fullpress-changelog/fullpress-release-notes.ts",
+      "style": "month",
+      "sources": [{ "repo": "Visual-Zone-Development/fullpress" }],
+      "exclude": "Admin console, admin alerts and emails, the stats endpoint, CI, docs and agent setup."
     },
     {
       "id": "gamepack",

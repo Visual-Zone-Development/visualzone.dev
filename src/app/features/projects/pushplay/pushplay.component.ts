@@ -66,6 +66,24 @@ export class PushplayComponent {
       blurb: 'Your phone as a motion controller: tilt mazes, swing for home runs, slash fruit and steer a kart.',
       repo: 'https://github.com/Visual-Zone-Development/motion-lab',
     },
+    {
+      name: 'Big Swing Golf',
+      cover: 'assets/images/pushplay/games/big-swing-golf.webp',
+      blurb: 'Your phone is the club: aim, swing for real and drive the ball down a seaside range, for 1 to 4 players.',
+      repo: 'https://github.com/Visual-Zone-Development/big-swing-golf',
+    },
+    {
+      name: 'Word Rally',
+      cover: 'assets/images/pushplay/games/word-rally.webp',
+      blurb: 'Three quick word games against the clock, alone for a best score or live against up to seven friends.',
+      repo: 'https://github.com/Visual-Zone-Development/word-rally',
+    },
+    {
+      name: 'Flipwing',
+      cover: 'assets/images/pushplay/games/flipwing.webp',
+      blurb: 'Weave a starship through an asteroid stream and flip its colour to pass through matching gates.',
+      repo: 'https://github.com/Visual-Zone-Development/flipwing',
+    },
   ];
 
   readonly screenshots: CarouselSlide[] = [

@@ -3,6 +3,7 @@ import { GITFLEX_RELEASE_NOTES } from '../../features/projects/gitflex/gitflex-c
 import { CONTEXT_RECALL_RELEASE_NOTES } from '../../features/projects/context-recall/context-recall-changelog/context-recall-release-notes';
 import { PROMPTMD_RELEASE_NOTES } from '../../features/projects/promptmd/promptmd-changelog/promptmd-release-notes';
 import { PUSHPLAY_RELEASE_NOTES } from '../../features/projects/pushplay/pushplay-changelog/pushplay-release-notes';
+import { FULLPRESS_RELEASE_NOTES } from '../../features/projects/fullpress/fullpress-changelog/fullpress-release-notes';
 import { LANDFALL_RELEASE_NOTES } from '../../features/projects/landfall/landfall-changelog/landfall-release-notes';
 
 // These files are edited by hand and by the portfolio-sync skill, so the shape is checked here.
@@ -12,6 +13,7 @@ const ALL: Record<string, ReleaseNote[]> = {
   promptmd: PROMPTMD_RELEASE_NOTES,
   pushplay: PUSHPLAY_RELEASE_NOTES,
   landfall: LANDFALL_RELEASE_NOTES,
+  fullpress: FULLPRESS_RELEASE_NOTES,
 };
 
 const textOf = (i: ReleaseItem) => (typeof i === 'string' ? i : i.text);
